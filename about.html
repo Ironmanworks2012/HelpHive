@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | HelpHive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #f5f0e2;
+      color: #4B2E05;
+    }
+
+    header {
+      background-color: #FFF8E7;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    header .logo span {
+      color: #CC5500;
+    }
+
+    nav a {
+      color: rgb(238, 190, 114);
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: 500;
+    }
+
+    .about-section {
+      max-width: 1000px;
+      margin: 50px auto;
+      background-color: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-section h1 {
+      text-align: center;
+      color: #CC5500;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .mission {
+      background-color: #f4a2611a;
+      border-left: 5px solid #CC5500;
+      padding: 20px;
+      margin-top: 30px;
+      border-radius: 6px;
+    }
+
+    .mission h2 {
+      color: #CC5500;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .team-section {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .team-member {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+    }
+
+    .team-member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #e45f00;
+    }
+
+    .team-member h3 {
+      color: #CC5500;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .team-member p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #CC5500;
+      color: white;
+      padding: 15px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">Help<span>Hive</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="booking.html">Book</a>
+      <a href="about.html" class="active">About</a>
+      <a href="active-services.html">Active Services</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <section class="about-section">
+    <h1>About HelpHive</h1>
+    <h1>HelpHive: Reliability at Your Fingertips</h1>
+    <p>
+      HelpHive is a committed online job marketplace where pre-screened, local, and professional workers can register,
+      create profiles, and directly offer their services to the community. For the user, hiring is as easy as browsing
+      through profiles, reading ratings, comparing offerings, and booking the required help-all on one secure platform.
+      We remove the guesswork and unreliable referrals from hiring. Every interaction inside the HelpHive is built on
+      values of trust, accountability, and quality service-to ensure that both the worker and the client can confidently
+      rely on a great, safe experience right from the first click to the completion of the job.
+    </p>
+
+    <p>
+      On the other hand, people often face difficulty finding reliable and verified workers nearby for small tasks.
+      That’s where <strong>LocalPro</strong> steps in — a trusted digital platform where local workers connect directly
+      with local clients.
+      We bring opportunity, dignity, and digital visibility to every hardworking professional.
+    </p>
+
+    <br><br>
+
+    <div class="mission">
+      <h2>Our Mission: Connecting Community and Craft</h2>
+      <p>
+        We are a team of five friends and students who decided to take on a challenge our community faces: there are a
+        lot of local workers with great skills that are not utilized consistently, while most homeowners and businesses
+        are having a tough time finding good, trustworthy help for essential tasks such as plumbing, carpentry, and
+        electrical jobs. Our entry into this competition, HelpHive, aims to mend this gap. Our core mission is simple:
+        to create an enabling, transparent, and efficient direct bridge between service providers and those in need of
+        their skills, fostering a buzzing center for local work.
+      </p>
+    </div>
+
+    <br><br>
+
+    <h1>Building a Stronger Local Economy Together </h1>
+    <p>
+      Our vision goes beyond the completion of one project to include strengthening the local economy and empowering the
+      hardworking individuals who are the backbone of that economy. By facilitating direct hiring through HelpHive, we
+      enable local workers to retain more of their earnings and build independent, sustainable businesses right here in
+      the community. For clients, this translates into easier access to reliable services while supporting their
+      neighbours directly. We feel that by creating a stronger and more connected local workforce, HelpHive will make
+      our community a better and more productive place for all.
+    </p>
+
+
+    <div class="team-section">
+      <h2>Meet Our Team</h2>
+      <div class="team-grid">
+        <!-- <div class="team-member">
+          <img src="" alt="Aarna Kuemar">
+          <h3>1</h3>
+          <p>Work</p>
+        </div> -->
+
+        <div class="team-member">
+          <img src="" alt="Aditri Kale">
+          <h3>2</h3>
+          <p>Work</p>
+        </div>
+
+        <!-- <div class="team-member">
+          <img src="" alt="Ananya Bhandari">
+          <h3>3</h3>
+          <p>Work</p>
+        </div> -->
+
+        <!-- <div class="team-member">
+          <img src="" alt="Sharvari Phule">
+          <h3>4</h3>
+          <p>Work</p>
+        </div> -->
+
+        <div class="team-member">
+          <img src="" alt="Padmabhushan Kshirsagar">
+          <h3>5</h3>
+          <p>Tech & Field Operations</p>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 HelpHive | Empowering Local Workers</p>
+  </footer>
+</body>
+
+</html>

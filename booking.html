@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Worker | LocalPro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #fefaf6;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #f8efe5;
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 22px;
+      color: #f28520;
+    }
+
+    nav a {
+      color: rgb(255, 136, 0);
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    main h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .worker-info {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid #2a9d8f;
+    }
+
+    .worker-info h3 {
+      margin: 0 0 5px 0;
+      color: #2a9d8f;
+    }
+
+    .worker-info p {
+      margin: 2px 0;
+      color: #555;
+    }
+
+    .partner-contact {
+      background: #e8f5e8;
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      border-left: 4px solid #28a745;
+    }
+
+    .partner-contact p {
+      margin: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .call-button {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .call-button:hover {
+      background: #218838;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      background-color: #f28520;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #c56900;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      background-color: #ff6a00;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .no-worker {
+      text-align: center;
+      padding: 20px;
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .price-display {
+      background: #fff3cd;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+      text-align: center;
+      font-weight: bold;
+      color: #e67e22;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>HelpHive</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="booking.html">Book Now</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="active-services.html">Active Services</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Book a HelpHive Partner</h2>
+
+    <!-- Worker Information Section -->
+    <div id="workerInfo">
+      <div class="no-worker">
+        <p>No worker selected. <a href="services.html">Please choose a worker first</a></p>
+      </div>
+    </div>
+
+    <form id="bookingForm">
+      <label for="clientName">Your Name</label>
+      <input type="text" id="clientName" placeholder="Enter your full name" required />
+
+      <label for="clientPhone">Your Phone Number</label>
+      <input type="tel" id="clientPhone" placeholder="Enter your phone number" required />
+
+      <label for="clientEmail">Your Email</label>
+      <input type="email" id="clientEmail" placeholder="Enter your email" required />
+
+      <label for="date">Preferred Date</label>
+      <input type="date" id="date" required />
+
+      <label for="time">Preferred Time</label>
+      <select id="time" required>
+        <option value="">-- Select Time --</option>
+        <option value="09:00">9:00 AM</option>
+        <option value="10:00">10:00 AM</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="12:00">12:00 PM</option>
+        <option value="14:00">2:00 PM</option>
+        <option value="15:00">3:00 PM</option>
+        <option value="16:00">4:00 PM</option>
+        <option value="17:00">5:00 PM</option>
+      </select>
+
+      <label for="location">Service Address</label>
+      <textarea id="location" rows="3" placeholder="Enter complete address where service is needed..."
+        required></textarea>
+
+      <label for="details">Work Description</label>
+      <textarea id="details" rows="4" placeholder="Describe the work required in detail..." required></textarea>
+
+      <button type="submit">Confirm Booking</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 HelpHive | Empowering Local Workers</p>
+  </footer>
+
+  <!-- Debug Information -->
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    
+
+      </script>
+
+  <!-- Add this before closing </body> tag -->
+  <script src="js/loading.js"></script>
+  <script>
+    // Auto-hide loading when page loads
+    window.addEventListener('load', () => {
+        loadingManager.hide(500); // Hide with slight delay
+    });
+  </script>
+
+  <!-- Firebase Booking Script -->
+  <script type="module" src="js/booking.js"></script>
+</body>
+
+</html>

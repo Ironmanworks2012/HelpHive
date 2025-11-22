@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Active Services | HelpHive</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <style>
+    /* Additional styles for active services page */
+    .active-services-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    .page-intro {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #5a3e13;
+    }
+    
+    .bookings-section {
+      margin-bottom: 3rem;
+    }
+    
+    .section-title {
+      color: #4B2E05;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      border-bottom: 2px solid #CC5500;
+      padding-bottom: 0.5rem;
+    }
+    
+    .bookings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .booking-card {
+      background: #FFF8E7;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      border-left: 4px solid #CC5500;
+      transition: transform 0.3s ease;
+    }
+    
+    .booking-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+    
+    .booking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #FAF3E0;
+    }
+    
+    .booking-id {
+      font-weight: 600;
+      color: #4B2E05;
+      font-size: 0.9rem;
+    }
+    
+    .booking-status {
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .status-pending { background: #FFF3CD; color: #856404; }
+    .status-accepted { background: #D1ECF1; color: #0c5460; }
+    .status-completed { background: #D4EDDA; color: #155724; }
+    .status-cancelled { background: #F8D7DA; color: #721c24; }
+    
+    .booking-details {
+      margin-bottom: 1rem;
+    }
+    
+    .booking-detail {
+      margin: 0.5rem 0;
+      display: flex;
+      align-items: flex-start;
+    }
+    
+    .detail-label {
+      font-weight: 600;
+      color: #4B2E05;
+      min-width: 120px;
+    }
+    
+    .detail-value {
+      color: #5a3e13;
+      flex: 1;
+    }
+    
+    .worker-info {
+      background: #FAF3E0;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      border-left: 3px solid #D4A017;
+    }
+    
+    .worker-name {
+      color: #CC5500;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    
+    .no-bookings {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: #FFF8E7;
+      border-radius: 15px;
+      color: #5a3e13;
+    }
+    
+    .no-bookings-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #D4A017;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .btn-secondary {
+      background: #708238;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+    
+    .btn-secondary:hover {
+      background: #5a6b2d;
+    }
+    
+    .btn-outline {
+      background: transparent;
+      color: #CC5500;
+      border: 1px solid #CC5500;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+    
+    .btn-outline:hover {
+      background: #CC5500;
+      color: white;
+    }
+    
+    .stats-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .stat-card {
+      background: #FFF8E7;
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      border-top: 4px solid #CC5500;
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #CC5500;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      color: #4B2E05;
+      font-weight: 600;
+    }
+    
+    /* Loading animation */
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #5a3e13;
+    }
+    
+    .loading-spinner {
+      border: 3px solid #FAF3E0;
+      border-top: 3px solid #CC5500;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Help<span>Hive</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="active-services.html" class="active">My Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="btn-primary" onclick="window.location.href='login.html'">Login / Sign Up</button>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>My Active Services</h1>
+    <p>Track all your booked services in one place</p>
+  </section>
+
+  <!-- Main Content -->
+  <div class="active-services-container">
+    <!-- Stats Cards -->
+    <div class="stats-cards" id="statsCards">
+      <div class="stat-card">
+        <div class="stat-number" id="totalBookings">0</div>
+        <div class="stat-label">Total Bookings</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="activeBookings">0</div>
+        <div class="stat-label">Active Services</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="completedBookings">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="pendingBookings">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+    </div>
+
+    <!-- Active/Pending Bookings -->
+    <div class="bookings-section">
+      <h2 class="section-title">🔄 Active & Pending Services</h2>
+      <div id="activeBookingsList" class="bookings-grid">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>Loading your active services...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed Bookings -->
+    <div class="bookings-section">
+      <h2 class="section-title">✅ Completed Services</h2>
+      <div id="completedBookingsList" class="bookings-grid">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>Loading completed services...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cancelled Bookings -->
+    <div class="bookings-section">
+      <h2 class="section-title">❌ Cancelled Services</h2>
+      <div id="cancelledBookingsList" class="bookings-grid">
+        <div class="no-bookings">
+          <div class="no-bookings-icon">📝</div>
+          <h3>No Cancelled Services</h3>
+          <p>You haven't cancelled any services yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 HelpHive — Connecting You with Trusted Professionals</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script type="module" src="js/active-services.js"></script>
+</body>
+</html>
